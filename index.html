@@ -1,359 +1,631 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI UGC & Ad Editor Portfolio</title>
-    <meta name="description" content="Portfolio of a high-converting AI UGC & video ad editor.">
-    <!-- Google Fonts: Space Mono for that technical/editor aesthetic -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="interactions.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapshvee — Creative Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F0EEE9;        /* Pantone 11-4201 Cloud Dancer */
+    --surface:#FAF9F7;
+    --sand:#E4DCCF;
+    --line:rgba(29,29,31,.09);
+    --text:#1D1D1F;
+    --muted:#6E6E73;
+    --soft:#A1A1A6;
+    --accent:#9C5A3C;
+    --accent-2:#D6A285;
+    --dark:#161615;
+    --max:1120px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:400 17px/1.55 Geist,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.011em;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  section{padding:140px 0;position:relative}
+  section.tight{padding:90px 0 100px}
+  .center{text-align:center}
+  .label{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--accent);margin-bottom:18px;padding:6px 14px;border-radius:999px;background:rgba(156,90,60,.08)}
+  h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.04}
+  h2{font-size:clamp(38px,5.6vw,62px)}
+  .sub{font-size:clamp(18px,2vw,21px);color:var(--muted);max-width:44ch;margin-top:20px;line-height:1.45}
+  .center .sub{margin-left:auto;margin-right:auto}
+
+  /* progress */
+  #progress{position:fixed;top:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform-origin:0 50%;transform:scaleX(0);z-index:100}
+
+  /* buttons */
+  .btn{position:relative;display:inline-flex;align-items:center;gap:10px;background:var(--text);color:#fff;padding:15px 28px;border-radius:999px;font-size:15px;font-weight:500;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease);will-change:transform}
+  .btn::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+  .btn:hover::before{transform:translateX(120%)}
+  .btn:hover{box-shadow:0 14px 34px -12px rgba(29,29,31,.5)}
+  .btn .arr{transition:transform .3s var(--ease)}
+  .btn:hover .arr{transform:translateX(4px)}
+  .btn.light{background:var(--bg);color:var(--text)}
+  .link{color:var(--text);font-weight:500;position:relative}
+  .link::after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+  .link:hover::after{transform:scaleX(1);transform-origin:left}
+
+  /* nav */
+  nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;width:min(calc(100% - 28px),920px);background:rgba(250,249,247,.62);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border:1px solid rgba(255,255,255,.6);border-radius:999px;box-shadow:0 8px 30px -12px rgba(29,29,31,.15);transition:transform .5s var(--ease),opacity .5s}
+  nav.hide{transform:translate(-50%,-140%);opacity:0}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 8px 0 22px}
+  .logo{font-weight:600;font-size:17px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+  .logo i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2.4s infinite}
+  .links{display:flex;gap:4px;font-size:14px;color:var(--muted)}
+  .links a{padding:8px 14px;border-radius:999px;transition:background .3s,color .3s}
+  .links a:hover,.links a.active{background:rgba(29,29,31,.06);color:var(--text)}
+  nav .btn{padding:10px 18px;font-size:13px}
+  @media(max-width:780px){.links{display:none}}
+
+  /* hero */
+  .hero{display:flex;align-items:center;padding:150px 0 84px;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;pointer-events:none;will-change:transform}
+  .o1{width:520px;height:520px;background:var(--sand);top:-120px;left:-140px;animation:drift 18s ease-in-out infinite}
+  .o2{width:420px;height:420px;background:rgba(214,162,133,.45);bottom:-80px;right:-80px;animation:drift 22s ease-in-out infinite reverse}
+  .o3{width:300px;height:300px;background:#fff;top:30%;left:55%;animation:drift 15s ease-in-out infinite}
+  @keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-40px) scale(1.08)}66%{transform:translate(-40px,50px) scale(.95)}}
+  .grain{position:absolute;inset:0;background-image:radial-gradient(rgba(29,29,31,.06) 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+  .hero .wrap{position:relative;z-index:2}
+  .hero h1{font-size:clamp(46px,8vw,100px);letter-spacing:-.055em;line-height:1;max-width:none;margin:0 auto}
+  .w{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(30px);transition:opacity 1s var(--ease),filter 1s var(--ease),transform 1s var(--ease)}
+  .loaded .w{opacity:1;filter:blur(0);transform:none}
+  .hero h1 .grad{background:linear-gradient(100deg,var(--accent),var(--accent-2),var(--accent));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+  @keyframes shine{to{background-position:200% center}}
+  .fade{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+  .loaded .fade{opacity:1;transform:none}
+  .hero .sub{max-width:42ch;margin-top:28px}
+  .actions{display:flex;gap:28px;justify-content:center;align-items:center;margin-top:42px;flex-wrap:wrap}
+  .chips{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:56px}
+  .chip{display:flex;align-items:center;gap:8px;font-size:16px;letter-spacing:-.02em;color:var(--text)}
+  .chip svg{width:18px;height:18px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .dia{width:6px;height:6px;background:var(--accent-2);transform:rotate(45deg)}
+  @media(max-width:600px){.dia{display:none}.chips{gap:10px 18px}}
+  .scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:24px;height:38px;border:1.5px solid var(--soft);border-radius:14px;z-index:2}
+  .scroll-hint::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:var(--muted);transform:translateX(-50%);animation:wheel 1.8s infinite}
+  @keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+  @keyframes pulse{50%{opacity:.35}}
+
+  /* marquee */
+  .marquee{padding:12px 0;overflow:hidden;background:var(--dark);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .track{display:flex;gap:22px;width:max-content;animation:scroll 30s linear infinite;font-size:15px;font-weight:400;letter-spacing:-.02em;color:rgba(255,255,255,.82);white-space:nowrap}
+  .track span{display:flex;align-items:center;gap:22px}
+  .track span::after{content:"";width:6px;height:6px;background:var(--accent-2);transform:rotate(45deg)}
+  .marquee:hover .track{animation-play-state:paused}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* scroll text highlight */
+  .statement{padding:120px 0 110px}
+  .statement p{font-size:clamp(30px,4.6vw,54px);font-weight:600;letter-spacing:-.04em;line-height:1.15;max-width:22ch;margin:0 auto}
+  .statement .acc{color:var(--accent)}
+  .statement p.big{font-size:clamp(34px,4.4vw,56px);letter-spacing:-.035em;line-height:1.12;max-width:none}
+  .weekly{display:inline-flex;align-items:center;gap:10px;margin-top:56px;font-size:16px;color:var(--muted)}
+  .weekly i{width:8px;height:8px;border-radius:50%;background:#34C759;animation:pulse 2s infinite}
+  .weekly strong{color:var(--text);font-weight:500}
+
+  /* questions */
+  .qs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:56px}
+  .q{position:relative;background:var(--surface);border-radius:24px;padding:44px 40px;text-align:left;font-size:clamp(21px,2.4vw,26px);font-weight:500;letter-spacing:-.025em;line-height:1.25;overflow:hidden;transition:transform .5s var(--ease)}
+  .q:hover{transform:translateY(-6px)}
+  .q small{display:block;font-size:13px;color:var(--accent);font-weight:500;letter-spacing:0;margin-bottom:16px}
+  .q::after{content:"";position:absolute;right:-40px;bottom:-40px;width:140px;height:140px;border-radius:50%;background:var(--sand);opacity:0;transform:scale(.6);transition:opacity .5s,transform .6s var(--ease)}
+  .q:hover::after{opacity:.6;transform:scale(1)}
+  @media(max-width:700px){.qs{grid-template-columns:1fr}}
+
+  /* about */
+  .about{background:var(--surface)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .portrait-wrap{border-radius:32px;overflow:hidden;aspect-ratio:4/5;position:relative}
+  .portrait{position:absolute;inset:-8% 0;background:#3a3a3a url(tapshvee.jpg) center 30%/cover no-repeat;will-change:transform}
+  .badge{position:absolute;left:20px;bottom:20px;background:rgba(250,249,247,.8);backdrop-filter:blur(12px);border-radius:999px;padding:10px 16px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px}
+  .badge i{width:8px;height:8px;border-radius:50%;background:#34C759;animation:pulse 2s infinite}
+  .about p{color:var(--muted);margin-top:20px;max-width:46ch}
+  .about p strong{color:var(--text);font-weight:500}
+  .timeline{list-style:none;margin-top:34px;border-top:1px solid var(--line)}
+  .timeline li{display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--text)}
+  .timeline span{flex:none;width:36px;color:var(--accent);font-weight:500}
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:48px}}
+
+  /* services */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px;text-align:left}
+  .tile{position:relative;background:var(--surface);border-radius:24px;padding:36px 32px 40px;overflow:hidden;border:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+  .tile::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(214,162,133,.28),transparent 45%);opacity:0;transition:opacity .4s}
+  .tile:hover::before{opacity:1}
+  .tile:hover{transform:translateY(-6px);box-shadow:0 24px 50px -24px rgba(29,29,31,.25)}
+  .tile > *{position:relative}
+  .ico{width:44px;height:44px;border-radius:14px;background:var(--bg);display:grid;place-items:center;transition:transform .5s var(--ease),background .4s}
+  .ico svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tile:hover .ico{transform:rotate(-8deg) scale(1.08);background:#fff}
+  .tile h3{font-size:22px;letter-spacing:-.025em;margin:28px 0 10px}
+  .tile p{color:var(--muted);font-size:15px}
+  @media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
+  @media(max-width:580px){.grid3{grid-template-columns:1fr}}
+
+  /* setup */
+  .setup{background:var(--surface)}
+  .setup .tile{background:var(--bg)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;text-align:left}
+  .formats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:28px}
+  .formats span{font-size:13px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--muted)}
+  @media(max-width:700px){.grid2{grid-template-columns:1fr}}
+
+  /* process */
+  .process{background:var(--dark);color:#F5F5F7}
+  .process .label{background:rgba(214,162,133,.12);color:var(--accent-2)}
+  .process .sub{color:#98989D}
+  .proc-grid{display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:start}
+  .proc-left{position:sticky;top:140px}
+  .steps{position:relative;padding-left:44px}
+  .rail{position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:#2C2C2E;border-radius:2px}
+  .rail-fill{position:absolute;left:0;top:0;width:100%;height:0;background:linear-gradient(var(--accent-2),var(--accent));border-radius:2px}
+  .step{position:relative;padding:8px 0 90px;opacity:.28;transition:opacity .6s var(--ease)}
+  .step:last-child{padding-bottom:8px}
+  .step.on{opacity:1}
+  .dot{position:absolute;left:-44px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--dark);border:2px solid #3A3A3C;transition:border-color .5s,background .5s}
+  .step.on .dot{border-color:var(--accent-2);background:var(--accent)}
+  .step .n{font-size:13px;color:var(--accent-2);font-weight:500}
+  .step h3{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.04em;margin:10px 0 12px}
+  .step p{color:#98989D;max-width:40ch}
+  @media(max-width:860px){.proc-grid{grid-template-columns:1fr;gap:56px}.proc-left{position:static}}
+
+  /* work: auto-scrolling reel row (inspo style) */
+  .work{background:var(--dark);color:#F5F5F7;padding:140px 0}
+  .work .label{background:rgba(214,162,133,.12);color:var(--accent-2)}
+  .work .sub{color:#98989D}
+  .reels{margin-top:56px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .reel-track{display:flex;gap:12px;width:max-content;animation:reelscroll 70s linear infinite}
+  .reels:hover .reel-track,.reels.hold .reel-track{animation-play-state:paused}
+  @keyframes reelscroll{to{transform:translateX(-50%)}}
+  .reel{flex:none;width:clamp(180px,17vw,230px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;position:relative;background:#232322}
+  .reel video{width:100%;height:100%;object-fit:cover;display:block}
+  .reel .tag{position:absolute;top:10px;left:10px;font-size:11px;font-weight:500;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);color:#fff}
+  .reel .snd{all:unset;cursor:pointer;position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:500;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);color:#fff;transition:background .3s}
+  .reel .snd:hover{background:rgba(255,255,255,.3)}
+  .reel .snd.on{background:var(--accent)}
+
+  /* results */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:72px}
+  .stat{background:var(--surface);border-radius:24px;padding:48px 32px;text-align:center;border:1px solid var(--line);transition:transform .5s var(--ease)}
+  .stat:hover{transform:translateY(-6px)}
+  .stat .v{font-size:clamp(44px,4.6vw,60px);font-weight:600;letter-spacing:-.055em;line-height:1;background:linear-gradient(180deg,var(--text),#6E6E73);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat p{color:var(--muted);font-size:14px;margin-top:14px}
+  .stat .note{display:inline-block;margin-top:6px;font-size:12px;color:var(--accent)}
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+  .shot{aspect-ratio:4/3;border-radius:24px;background:var(--surface);border:1px dashed rgba(29,29,31,.15);display:grid;place-items:center;color:var(--soft);font-size:14px;transition:transform .5s var(--ease)}
+  .shot:hover{transform:scale(1.02)}
+  .feature{margin-top:16px;background:var(--dark);color:#F5F5F7;border-radius:24px;padding:44px 48px;display:flex;align-items:center;justify-content:space-between;gap:40px;text-align:left}
+  .feature small{font-size:13px;color:var(--accent-2);font-weight:500}
+  .feature h3{font-size:clamp(26px,3vw,36px);letter-spacing:-.035em;margin:10px 0 12px}
+  .feature p{color:#98989D;max-width:48ch;font-size:16px}
+  .feature-v{flex:none;text-align:center;color:#98989D;font-size:14px}
+  .feature-v span{display:block;font-size:clamp(64px,8vw,104px);font-weight:600;letter-spacing:-.06em;line-height:1;background:linear-gradient(100deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .proofs{display:grid;grid-template-columns:1fr 1.6fr;gap:16px;margin-top:16px;text-align:left}
+  .pf{border-radius:24px;overflow:hidden;padding:18px;display:flex;flex-direction:column;gap:10px;transition:transform .5s var(--ease)}
+  .pf:hover{transform:translateY(-4px)}
+  .pf.wide{grid-column:1/-1}
+  .pf.light{background:var(--surface);border:1px solid var(--line)}
+  .pf.dark{background:#1E1F22}
+  .pf img{width:100%;height:auto;display:block;border-radius:12px}
+  .pf img.half{max-width:520px}
+  .pf.light img{border:1px solid var(--line)}
+  .pf figcaption{font-size:13px;color:var(--muted);margin-top:auto;padding:4px 4px 0}
+  .pf.dark figcaption{color:#98989D}
+  .pf.light:not(.wide){justify-content:center}
+  @media(max-width:860px){.proofs{grid-template-columns:1fr}}
+  @media(max-width:900px){.stats{grid-template-columns:1fr 1fr}}
+  @media(max-width:700px){.feature{flex-direction:column-reverse;align-items:flex-start;padding:36px 28px}.feature-v{text-align:left}}
+  @media(max-width:760px){.shots{grid-template-columns:1fr}}
+
+  /* fit */
+  .fit{background:var(--surface)}
+  .fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;text-align:left}
+  .fit-box{border-radius:28px;padding:48px 44px}
+  .fit-box.yes{background:var(--dark);color:#F5F5F7}
+  .fit-box.no{background:var(--bg)}
+  .fit-box h3{font-size:26px;letter-spacing:-.03em;margin-bottom:22px}
+  .fit-box li{list-style:none;padding:16px 0;border-top:1px solid rgba(134,134,139,.2);display:flex;gap:14px;font-size:16px;opacity:0;transform:translateX(-12px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+  .fit-box.in li{opacity:1;transform:none}
+  .yes li{color:#C7C7CC}.no li{color:var(--muted)}
+  .fit-box li::before{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600}
+  .yes li::before{content:"✓";background:rgba(214,162,133,.18);color:var(--accent-2)}
+  .no li::before{content:"✕";background:rgba(29,29,31,.06);color:var(--soft)}
+  @media(max-width:780px){.fit-grid{grid-template-columns:1fr}}
+
+  /* faq */
+  .faq{max-width:780px;margin:40px auto 0;text-align:left}
+  .item{border-bottom:1px solid var(--line)}
+  .item button{all:unset;cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 0;font-size:19px;font-weight:500;letter-spacing:-.02em;box-sizing:border-box}
+  .item .pm{flex:none;width:32px;height:32px;border-radius:50%;background:var(--surface);position:relative;transition:background .3s,transform .5s var(--ease)}
+  .item .pm::before,.item .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--text);transform:translate(-50%,-50%)}
+  .item .pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s var(--ease)}
+  .item.open .pm{background:var(--text);transform:rotate(180deg)}
+  .item.open .pm::before,.item.open .pm::after{background:#fff}
+  .item.open .pm::after{transform:translate(-50%,-50%) rotate(0)}
+  .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+  .item.open .ans{grid-template-rows:1fr}
+  .ans > div{overflow:hidden}
+  .ans p{color:var(--muted);padding-bottom:28px;max-width:62ch;font-size:16px}
+
+  /* cta */
+  .cta{padding:20px 0 64px}
+  .cta-box{position:relative;background:var(--dark);color:#F5F5F7;border-radius:36px;padding:88px 40px;overflow:hidden;text-align:center}
+  .cta-box .glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(156,90,60,.55),transparent 60%);left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;transition:left .6s var(--ease),top .6s var(--ease)}
+  .cta-box > *:not(.glow){position:relative}
+  .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #3A3A3C;padding:8px 16px;border-radius:999px;font-size:13px;color:#C7C7CC;margin-bottom:30px}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--accent-2);animation:pulse 1.8s infinite}
+  .cta h2{font-size:clamp(40px,6.4vw,76px);letter-spacing:-.05em;max-width:13ch;margin:0 auto}
+  .cta p{color:#98989D;max-width:42ch;margin:22px auto 44px}
+  .cta .btn{padding:17px 32px;font-size:16px}
+
+  footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--soft)}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer a:hover{color:var(--text)}
+
+  /* reveal */
+  .r{opacity:0;transform:translateY(34px) scale(.98);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+  .r.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r,.w,.fade,.fit-box li{opacity:1!important;transform:none!important;filter:none!important}}
+</style>
 </head>
-
 <body>
+<div id="progress"></div>
 
-
-    <!-- Background Grid -->
-    <div class="bg-grid">
-        <canvas id="wireframe-bg"></canvas>
+<nav id="nav">
+  <div class="nav-in">
+    <a href="#top" class="logo"><i></i>Tapshvee</a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#work">Work</a>
+      <a href="#results">Results</a>
+      <a href="#faq">FAQ</a>
     </div>
+    <a href="#apply" class="btn mag">Work with me</a>
+  </div>
+</nav>
 
-    <main class="container">
+<header class="hero center" id="top">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="grain"></div>
+  <div class="wrap">
+    <div class="label fade">Creative Strategist &amp; Editor · DTC · Meta</div>
+    <h1 id="h1"><span class="w">Creative</span> <span class="w">strategy</span><br><span class="w">for</span> <span class="w grad">DTC</span> <span class="w grad">brands.</span></h1>
+    <p class="sub fade" style="transition-delay:.55s">I research your customer, find the angle, write the brief and cut the ad. One person, from the first idea to the final export.</p>
+    <div class="actions fade" style="transition-delay:.7s">
+      <a href="#apply" class="btn mag">Work with me <span class="arr">→</span></a>
+      <a href="#work" class="link">See the work</a>
+    </div>
+    <div class="chips fade" style="transition-delay:.85s">
+      <span class="chip"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Creative strategy &amp; production</span>
+      <span class="dia"></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M6 4l12 16M18 4L6 20"/><circle cx="6" cy="4" r="2"/><circle cx="18" cy="4" r="2"/></svg>Senior ad editor</span>
+      <span class="dia"></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Direct 1:1 support</span>
+    </div>
+  </div>
+</header>
 
-        <!-- Hero Section -->
-        <section class="hero slide-up">
-            <div class="avatar-container">
-                <!-- Placeholder for profile picture -->
-                <div class="avatar">
-                    <img src="tapshvee.jpg" alt="Tapshvee - AI UGC & Video Ad Editor">
-                </div>
-            </div>
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Customer research</span><span>Angles</span><span>Hooks</span><span>Scripts</span><span>Briefs</span><span>Editing</span><span>AI production</span><span>Learnings</span>
+    <span>Customer research</span><span>Angles</span><span>Hooks</span><span>Scripts</span><span>Briefs</span><span>Editing</span><span>AI production</span><span>Learnings</span>
+  </div>
+</div>
 
-            <h1>HEY, I'M TAPSHVEE</h1>
-            <p class="subtitle">I create high-converting <strong>AI UGC</strong> & <strong>video ads</strong> that scale
-                brands.</p>
+<section class="statement center">
+  <div class="wrap">
+    <p class="r big">From the first idea<br><span class="acc">to the final cut.</span></p>
+    <div class="qs">
+      <div class="q r"><small>01</small>The customer research shapes the hook, not just the brief.</div>
+      <div class="q r"><small>02</small>The pacing in the script is the pacing in the edit.</div>
+      <div class="q r"><small>03</small>The line that makes the hook work stays in the cut.</div>
+      <div class="q r"><small>04</small>When an ad loses, we know if it was the idea or the edit.</div>
+    </div>
+    <div class="weekly r"><i></i>Right now: <strong>editing 3 to 5 ads a week from creative strategists' briefs.</strong></div>
+  </div>
+</section>
 
-            <div class="hero-links">
-                <a href="#contact" class="btn primary-btn">Book a Discovery Call</a>
-                <a href="#portfolio" class="btn secondary-btn">View My Work</a>
-            </div>
-        </section>
+<section id="about" class="about">
+  <div class="wrap about-grid">
+    <div class="portrait-wrap r">
+      <div class="portrait" id="portrait" role="img" aria-label="Tapshvee"></div>
+    </div>
+    <div>
+      <div class="label r">About</div>
+      <h2 class="r">Hi, I'm Tapshvee.</h2>
+      <p class="r">I started out as a marketing and e-commerce video editor, cutting ads for DTC brands. Song ads, Pixar-style shorts, doctor talking heads, AI UGC.</p>
+      <p class="r">Today I'm a senior editor for a DTC supplement brand, editing 3–4 ads a week from creative strategists' briefs. Working that close to the briefs taught me <strong>why some ads sell and others don't.</strong></p>
+      <p class="r">So I started writing my own, from the customer research to the final cut. That's what I offer now: creative strategy, with the production done by the same person.</p>
+      <ul class="timeline r">
+        <li><span>01</span>Marketing &amp; e-commerce video editor</li>
+        <li><span>02</span>Senior editor, DTC supplement brand</li>
+        <li><span>03</span>Creative strategist &amp; editor</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-        <hr class="divider slide-up" style="animation-delay: 0.1s;">
+<section id="services" class="center tight">
+  <div class="wrap">
+    <div class="label r">Services</div>
+    <h2 class="r">Plan it. Make it. Learn from it.</h2>
+    <div class="grid3">
+      <div class="tile r"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3>Customer research</h3><p>Reviews, Reddit threads and ad comments, read until I know how your buyer talks.</p></div>
+      <div class="tile r"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Angles & hooks</h3><p>The reason to care, and the first three seconds that make someone stop.</p></div>
+      <div class="tile r"><div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><h3>Scripts & briefs</h3><p>Shot by shot, with references, so the person making it sees what I see.</p></div>
+      <div class="tile r"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></div><h3>Editing</h3><p>Pacing, captions, sound and music, cut for the feed and exported for Meta.</p></div>
+      <div class="tile r"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div><h3>AI production</h3><p>AI UGC, presenters, animation and drama ads, when the angle calls for them.</p></div>
+      <div class="tile r"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Learnings</h3><p>Why the winner won, why the loser lost, and what we make next because of it.</p></div>
+    </div>
+  </div>
+</section>
 
-        <!-- Portfolio Section -->
-        <section id="portfolio" class="portfolio slide-up" style="animation-delay: 0.2s;">
-            <h2>SELECT WORK ↴</h2>
-            <p class="section-desc">Short-form TikToks, Reels, and YouTube Shorts.</p>
+<section id="setup" class="setup center tight">
+  <div class="wrap">
+    <div class="label r">My setup</div>
+    <h2 class="r">Agentic editing.<br>Always on the newest formats.</h2>
+    <p class="sub r">I run my own AI setup for strategy and production. The agents do the heavy lifting. I make the calls.</p>
+    <div class="grid2">
+      <div class="tile r"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 5v5M14 5v5"/></svg></div><h3>Agentic editing</h3><p>AI agents assemble the timeline, sync captions word by word, lay in sound and music, and check every cut. I direct it and finish it by hand.</p></div>
+      <div class="tile r"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg></div><h3>Research on autopilot</h3><p>A weekly sweep of Reddit, reviews, competitor ads and comments, so every brief starts from fresh customer language.</p></div>
+      <div class="tile r"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></div><h3>New formats, first</h3><p>I test new ad formats the week they appear, and invent new ones. If a format is working on Meta, I already know how to build it.</p></div>
+      <div class="tile r"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div><h3>A system that learns</h3><p>Every test result goes back into the system, so the next brief starts smarter than the last one.</p></div>
+    </div>
+    <div class="formats r">
+      <span>Microdramas</span><span>Song ads</span><span>AI UGC</span><span>Talking heads</span><span>Animated explainers</span><span>Pixar-style</span><span>Podcast ads</span><span>AI VSLs</span><span>Native ads</span>
+    </div>
+  </div>
+</section>
 
-            <div class="video-grid">
-                <!-- Video Item 1 -->
-                <div class="video-card">
-                    <div class="video-thumbnail video-placeholder vertical">
-                        <iframe src="https://www.youtube.com/embed/KQT3xbht84A?si=vSatu56KT6dgboNQ"
-                            title="Pixar Song - HUME BAND" frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen style="width:100%;height:100%;border-radius:8px;"></iframe>
-                    </div>
-                    <div class="video-info">
-                        <h3>Pixar Song - HUME BAND</h3>
-                        <p></p>
-                    </div>
-                </div>
+<section id="process" class="process">
+  <div class="wrap proc-grid">
+    <div class="proc-left">
+      <div class="label r">Process</div>
+      <h2 class="r">How a round works.</h2>
+      <p class="sub r">Each round of ads should make the next one easier to call.</p>
+    </div>
+    <div class="steps" id="steps">
+      <div class="rail"><div class="rail-fill" id="railFill"></div></div>
+      <div class="step"><div class="dot"></div><div class="n">01</div><h3>Deep research</h3><p>Customer reviews, Reddit threads, competitor ads and your account data, mined until I can explain why people buy.</p></div>
+      <div class="step"><div class="dot"></div><div class="n">02</div><h3>Strategic hypothesis</h3><p>Angles and hooks turned into ranked, testable hypotheses, so every dollar of spend answers a question.</p></div>
+      <div class="step"><div class="dot"></div><div class="n">03</div><h3>Production</h3><p>Scripts, briefs, AI production and the edit. I cut it myself, or brief your editors and review their cuts.</p></div>
+      <div class="step"><div class="dot"></div><div class="n">04</div><h3>Feedback loop</h3><p>Read the data, work out why the winners won, and feed every learning into the next round.</p></div>
+    </div>
+  </div>
+</section>
 
-                <!-- Video Item 2 -->
-                <div class="video-card">
-                    <div class="video-thumbnail video-placeholder vertical">
-                        <iframe src="https://www.youtube.com/embed/WsWrgKpIFZs?si=p12K3vPkoq6BPULD"
-                            title="Pixar ad - Noura Vision" frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen style="width:100%;height:100%;border-radius:8px;"></iframe>
-                    </div>
-                    <div class="video-info">
-                        <h3>SKELETON ANIMATION - HUME HEALTH </h3>
-                        <p></p>
-                    </div>
-                </div>
+<section id="work" class="work">
+  <div class="wrap">
+    <div class="label r">Work</div>
+    <h2 class="r">See the work.</h2>
+    <p class="sub r" style="margin-left:0">The first 30 seconds of ads I've concepted, produced and edited. Tap "sound" on any of them.</p>
+  </div>
+  <div class="reels r">
+    <div class="reel-track" id="reelTrack">
+        <div class="reel"><video data-src="videos/dct96.mp4" poster="videos/dct96.jpg" muted loop playsinline preload="none"></video><span class="tag">Drama ad</span><button class="snd" aria-label="Turn sound on">sound</button></div>
+        <div class="reel"><video data-src="videos/gta-song.mp4" poster="videos/gta-song.jpg" muted loop playsinline preload="none"></video><span class="tag">Video game song ad</span><button class="snd" aria-label="Turn sound on">sound</button></div>
+        <div class="reel"><video data-src="videos/dct137.mp4" poster="videos/dct137.jpg" muted loop playsinline preload="none"></video><span class="tag">Baby story ad</span><button class="snd" aria-label="Turn sound on">sound</button></div>
+        <div class="reel"><video data-src="videos/ai-talking-head.mp4" poster="videos/ai-talking-head.jpg" muted loop playsinline preload="none"></video><span class="tag">AI VO + B-roll</span><button class="snd" aria-label="Turn sound on">sound</button></div>
+        <div class="reel"><video data-src="videos/tap003.mp4" poster="videos/tap003.jpg" muted loop playsinline preload="none"></video><span class="tag">Pixar-style animation</span><button class="snd" aria-label="Turn sound on">sound</button></div>
+        <div class="reel"><video data-src="videos/juno.mp4" poster="videos/juno.jpg" muted loop playsinline preload="none"></video><span class="tag">Podcast ad</span><button class="snd" aria-label="Turn sound on">sound</button></div>
+        <div class="reel"><video data-src="videos/azf52.mp4" poster="videos/azf52.jpg" muted loop playsinline preload="none"></video><span class="tag">3D animated ad</span><button class="snd" aria-label="Turn sound on">sound</button></div>
+        <div class="reel"><video data-src="videos/azf51.mp4" poster="videos/azf51.jpg" muted loop playsinline preload="none"></video><span class="tag">Animated song ad</span><button class="snd" aria-label="Turn sound on">sound</button></div>
+        <div class="reel"><video data-src="videos/ai-vsl-1.mp4" poster="videos/ai-vsl-1.jpg" muted loop playsinline preload="none"></video><span class="tag">AI VSL</span><button class="snd" aria-label="Turn sound on">sound</button></div>
+        <div class="reel"><video data-src="videos/azf63.mp4" poster="videos/azf63.jpg" muted loop playsinline preload="none"></video><span class="tag">Game show parody</span><button class="snd" aria-label="Turn sound on">sound</button></div>
+        <div class="reel"><video data-src="videos/mar70.mp4" poster="videos/mar70.jpg" muted loop playsinline preload="none"></video><span class="tag">Street interview</span><button class="snd" aria-label="Turn sound on">sound</button></div>
+        <div class="reel"><video data-src="videos/iteration7.mp4" poster="videos/iteration7.jpg" muted loop playsinline preload="none"></video><span class="tag">AI UGC testimonial</span><button class="snd" aria-label="Turn sound on">sound</button></div>
+        <div class="reel"><video data-src="videos/crochet-song.mp4" poster="videos/crochet-song.jpg" muted loop playsinline preload="none"></video><span class="tag">Crochet song ad</span><button class="snd" aria-label="Turn sound on">sound</button></div>
+        <div class="reel"><video data-src="videos/dct113.mp4" poster="videos/dct113.jpg" muted loop playsinline preload="none"></video><span class="tag">Sign-holding UGC</span><button class="snd" aria-label="Turn sound on">sound</button></div>
+        <div class="reel"><video data-src="videos/tap008.mp4" poster="videos/tap008.jpg" muted loop playsinline preload="none"></video><span class="tag">Caveman animation</span><button class="snd" aria-label="Turn sound on">sound</button></div>
+        <div class="reel"><video data-src="videos/azf18.mp4" poster="videos/azf18.jpg" muted loop playsinline preload="none"></video><span class="tag">Voxel animation</span><button class="snd" aria-label="Turn sound on">sound</button></div>
+        <div class="reel"><video data-src="videos/ai-vsl.mp4" poster="videos/ai-vsl.jpg" muted loop playsinline preload="none"></video><span class="tag">AI VSL</span><button class="snd" aria-label="Turn sound on">sound</button></div>
+        <div class="reel"><video data-src="videos/mar69.mp4" poster="videos/mar69.jpg" muted loop playsinline preload="none"></video><span class="tag">AI drama ad</span><button class="snd" aria-label="Turn sound on">sound</button></div>
+    </div>
+  </div>
+</section>
 
-                <!-- Video Item 3 -->
-                <div class="video-card">
-                    <div class="video-thumbnail video-placeholder vertical">
-                         <iframe src="https://www.youtube.com/embed/x_u22QLzwLA?si=M3AomqIN1WDcTozA"
-                            title="UGC Hook Test - Brand Y" frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen style="width:100%;height:100%;border-radius:8px;"></iframe>
-                    </div>
-                    <div class="video-info">
-                        <h3>Podcast - JUNO AI</h3>
-                        <p></p>
-                    </div>
-                </div>
+<section id="results" class="center">
+  <div class="wrap">
+    <div class="label r">Results</div>
+    <h2 class="r">Real ads. Real spend.</h2>
+    <p class="sub r">Numbers from Meta, on ads I've edited and concepted for DTC brands.</p>
+    <div class="stats">
+      <div class="stat r"><div class="v">$73K+</div><p>Meta spend on ads I've edited</p></div>
+      <div class="stat r"><div class="v">265K+</div><p>Impressions on Meta</p></div>
+      <div class="stat r"><div class="v">68%</div><p>Average hook rate</p></div>
+      <div class="stat r"><div class="v">7.4%</div><p>Average click-through rate</p></div>
+    </div>
+    <div class="feature r">
+      <div><small>My first concept as strategist</small><h3>2.22 ROAS, with 7 ads scaled.</h3><p>I wrote the angle, the script and the brief, then edited it myself.</p></div>
+      <div class="feature-v"><span>2.22</span>ROAS</div>
+    </div>
+    <div class="proofs">
+      <figure class="pf light wide r"><img src="proof/proof-spend-total.png" alt="Total Meta spend: $73,503" loading="lazy"><figcaption>Total Meta spend on the ads I've worked on</figcaption></figure>
+      <figure class="pf light r"><img src="proof/proof-spend-campaigns.png" alt="Campaign spend: $42,518, $16,038 and $5,330" loading="lazy"><figcaption>Top campaigns, each on a $5,000/day budget</figcaption></figure>
+      <figure class="pf dark r"><img src="proof/proof-4.png" alt="Team reaction to an ad: you guys cooked" loading="lazy"><figcaption>The team reacting to one of my ads</figcaption></figure>
+      <figure class="pf dark wide r"><img src="proof/proof-3.png" alt="They look very real and organic" loading="lazy"><img src="proof/proof-2.png" alt="No wonder that ad you made looked this realistic" loading="lazy"><img src="proof/proof-1.png" alt="This is fire, looks insane man" loading="lazy" class="half"><figcaption>What the team says about my AI footage</figcaption></figure>
+    </div>
+  </div>
+</section>
 
-                <!-- Video Item 4 -->
-                <div class="video-card">
-                    <div class="video-thumbnail video-placeholder vertical">
-                        <iframe src="https://www.youtube.com/embed/vjgTKjDaXqM?si=BFvL-3VLzQC7Sx5X"
-                            title="AI UGC - MUCHO BARS" frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen style="width:100%;height:100%;border-radius:8px;"></iframe>
-                    </div>
-                    <div class="video-info">
-                        <h3>AI UGC - MUCHO BARS</h3>
-                        <p>Trial Ad</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section class="fit center tight">
+  <div class="wrap">
+    <div class="label r">Fit</div>
+    <h2 class="r">Who I work best with.</h2>
+    <p class="sub r">I do my best work with brands that care about why an ad works, not just whether it did.</p>
+    <div class="fit-grid">
+      <div class="fit-box yes r">
+        <h3>We'll work well if you</h3>
+        <ul>
+          <li>Sell a DTC product and run ads on Meta</li>
+          <li>Want the plan and the edit from one person</li>
+          <li>Or want briefs your own editors can run with</li>
+          <li>Care why an ad won, not just that it did</li>
+          <li>Want ads that feel native to the feed, not polished</li>
+          <li>Are open to AI, UGC and new formats</li>
+          <li>Sell in health, wellness or consumer products</li>
+        </ul>
+      </div>
+      <div class="fit-box no r">
+        <h3>Probably not if you</h3>
+        <ul>
+          <li>Are still finding out if people want the product</li>
+          <li>Need lots of edits with no thinking behind them</li>
+          <li>Expect every ad to be a winner</li>
+          <li>Won't test an idea that feels a bit risky</li>
+          <li>Want a big agency with account managers</li>
+          <li>Judge an ad on looks, not numbers</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <hr class="divider slide-up" style="animation-delay: 0.3s;">
+<section id="faq" class="center tight">
+  <div class="wrap">
+    <div class="label r">FAQ</div>
+    <h2 class="r">Questions, answered.</h2>
+    <div class="faq r">
+      <div class="item"><button>Do you make the ads, or just plan them?<span class="pm"></span></button><div class="ans"><div><p>Both. I can take an idea from research to the final export myself, or write the briefs for your editors and review their cuts.</p></div></div></div>
+      <div class="item"><button>Do you use AI in production?<span class="pm"></span></button><div class="ans"><div><p>Where it fits: AI UGC, presenters, animation, drama ads. When real footage is the better call, I use real footage. The angle picks the format, not the tool.</p></div></div></div>
+      <div class="item"><button>How does pricing work?<span class="pm"></span></button><div class="ans"><div><p>It depends on what you need. We usually start with one small paid batch so we can both see how it goes, then agree on a monthly setup.</p></div></div></div>
+      <div class="item"><button>Who will I be talking to?<span class="pm"></span></button><div class="ans"><div><p>Me. No account managers in between.</p></div></div></div>
+      <div class="item"><button>Can you work with my existing team?<span class="pm"></span></button><div class="ans"><div><p>Yes. I can brief your editors and creators, or work as one of them.</p></div></div></div>
+      <div class="item"><button>What kind of brands do you work with?<span class="pm"></span></button><div class="ans"><div><p>DTC brands running Meta ads, mostly in health, wellness and consumer products.</p></div></div></div>
+    </div>
+  </div>
+</section>
 
-        <!-- Services Section -->
-        <section id="services" class="services slide-up" style="animation-delay: 0.4s;">
-            <h2>SERVICES</h2>
-            <ul class="service-list">
-                <li>
-                    <strong>AI UGC Creation</strong>
-                    <span>Full production using AI avatars and synthetic voices.</span>
-                </li>
-                <li>
-                    <strong>Short-Form Video Editing</strong>
-                    <span>High-retention editing for TikTok, Reels, and Shorts.</span>
-                </li>
-                <li>
-                    <strong>Direct Response Ads</strong>
-                    <span>Scriptwriting and editing focused on ROAS and conversion.</span>
-                </li>
-            </ul>
-        </section>
+<section class="cta" id="apply">
+  <div class="wrap">
+    <div class="cta-box r" id="ctaBox">
+      <div class="glow" id="glow"></div>
+      <h2>Let's make your next ad.</h2>
+      <p>Send me your brand, what you spend on Meta and what isn't working. I'll reply myself.</p>
+      <a href="https://wa.me/918527254758?text=Hi%20Tapshvee%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20talk%20about%20my%20brand." target="_blank" rel="noopener" class="btn light mag">Message me on WhatsApp <span class="arr">→</span></a>
+      <p style="margin:22px auto 0;font-size:15px">or email <a class="link" style="color:#F5F5F7" href="mailto:tapshveeworks@gmail.com">tapshveeworks@gmail.com</a></p>
+    </div>
+  </div>
+</section>
 
-        <hr class="divider slide-up" style="animation-delay: 0.5s;">
+<footer>
+  <div class="wrap">
+    <span>© 2026 Tapshvee</span>
+    <span><a href="https://www.linkedin.com/in/tapshvee-tapshvee-6399a537a" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp; <a href="https://instagram.com/tapuohlyan" target="_blank" rel="noopener">Instagram</a> &nbsp;·&nbsp; <a href="mailto:tapshveeworks@gmail.com">Email</a></span>
+  </div>
+</footer>
 
-        <!-- Testimonials / Social Proof Section -->
-        <section id="testimonials" class="testimonials slide-up" style="animation-delay: 0.6s;">
-            <h2>WHAT CLIENTS SAY</h2>
-            <div class="testimonial-grid">
-                <div class="testimonial-card">
-                    <p>"Absolutely crushed it. The AI ads outperformed our human UGC by 40%. Highly recommend!"</p>
-                    <strong>- Founder, E-com Brand</strong>
-                </div>
-                <div class="testimonial-card">
-                    <p>"Fast turnaround, incredible editing pacing, and the hooks are perfect. We'll be ordering more."
-                    </p>
-                    <strong>- Marketing Director</strong>
-                </div>
-            </div>
-        </section>
+<script>
+(()=>{
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 
-        <hr class="divider slide-up" style="animation-delay: 0.7s;">
+  // hero load
+  $$('#h1 .w').forEach((w,i)=>w.style.transitionDelay=(.1+i*.1)+'s');
+  requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('loaded'),60));
 
-        <!-- Contact Section -->
-        <section id="contact" class="contact slide-up" style="animation-delay: 0.8s;">
-            <h2>LET'S WORK TOGETHER</h2>
-            <p>Ready to scale your ads with AI?</p>
-            <a href="https://wa.me/918527254758?text=Hi%20Tapshvee%2C%20I%20found%20your%20portfolio%20and%20would%20love%20to%20work%20with%20you!"
-                class="btn primary-btn large-btn" target="_blank" rel="noopener noreferrer">💬 WhatsApp Me</a>
 
-            <div class="social-links">
-                <a href="#" target="_blank" rel="noopener noreferrer">Twitter</a>
-                <a href="https://www.linkedin.com/in/tapshvee-tapshvee-6399a537a?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
-                    target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a href="https://instagram.com/tapuohlyan" target="_blank" rel="noopener noreferrer">Instagram</a>
-                <a href="mailto:tapshvee@gmail.com">Email</a>
-            </div>
-        </section>
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+    e.target.querySelectorAll('li').forEach((li,i)=>li.style.transitionDelay=(.25+i*.09)+'s');
+    io.unobserve(e.target)}}),{threshold:.12});
+  $$('.r').forEach(el=>{
+    const sib=[...el.parentElement.children].filter(c=>c.classList.contains('r'));
+    el.style.transitionDelay=(sib.indexOf(el)%6)*70+'ms';io.observe(el)});
 
-    </main>
+  // scroll-driven
+  const prog=$('#progress'), nav=$('#nav'), portrait=$('#portrait'),
+        steps=$$('.step'), railFill=$('#railFill'), stepsEl=$('#steps');
+  let lastY=0, ticking=false;
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  function onScroll(){
+    const y=scrollY, vh=innerHeight, max=document.documentElement.scrollHeight-vh;
+    prog.style.transform=`scaleX(${y/max})`;
+    nav.classList.toggle('hide',y>lastY&&y>300); lastY=y;
 
-    <footer>
-        <p>© 2026 Tapshvee. All rights reserved.</p>
-    </footer>
 
-    <script src="interactions.js" defer></script>
-    <script>
-        (function () {
-            'use strict';
+    // portrait parallax
+    const pr=portrait.parentElement.getBoundingClientRect();
+    portrait.style.transform=`translateY(${(pr.top+pr.height/2-vh/2)*-.08}px)`;
 
-            const canvas = document.getElementById('wireframe-bg');
-            const ctx = canvas.getContext('2d');
+    // process rail
+    const er=stepsEl.getBoundingClientRect();
+    const rp=clamp((vh*.55-er.top)/er.height,0,1);
+    railFill.style.height=(rp*100)+'%';
+    steps.forEach(s=>{const r=s.getBoundingClientRect();s.classList.toggle('on',r.top<vh*.6)});
 
-            // --- Configuration ---
-            const LINE_COLOR = 'rgba(20, 20, 20, 0.35)';
-            const LINE_WIDTH = 1.0;
-            // Number of grid lines per wall section (each side of center)
-            const GRID_LINES = 14;
-            // How far the "tunnel" extends: 0 = horizon, 1 = screen edge
-            const DEPTH_NEAR = 0.08;  // closest grid line (fraction of room size)
-            const DEPTH_FAR = 0.98;  // farthest grid line (at the vanishing point)
 
-            let W, H, CX, CY;
+    // active nav
+    $$('.links a').forEach(a=>{const t=$(a.getAttribute('href'));if(!t)return;const r=t.getBoundingClientRect();a.classList.toggle('active',r.top<vh*.4&&r.bottom>vh*.4)});
+    ticking=false;
+  }
+  addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(onScroll);ticking=true}},{passive:true});
+  addEventListener('resize',onScroll); onScroll();
 
-            function resize() {
-                W = canvas.width = canvas.offsetWidth * (window.devicePixelRatio || 1);
-                H = canvas.height = canvas.offsetHeight * (window.devicePixelRatio || 1);
-                CX = W * 0.5;
-                CY = H * 0.5;
-                draw();
-            }
+  // tile spotlight
+  $$('.tile').forEach(t=>t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')}));
 
-            // Map a depth t ∈ [0,1] to a perspective-foreshortened value.
-            // Uses a projective mapping: near = t_near, far → 0 (horizon).
-            // We want evenly spaced lines in 3-D space — they bunch up toward
-            // the vanishing point in screen space, giving authentic perspective.
-            function perspProj(t) {
-                // t=0 → horizon (vanishing point), t=1 → closest to viewer
-                // screen offset = room_half_size / t  (clamped)
-                return 1.0 / (t + 0.001);
-            }
+  // magnetic buttons
+  $$('.mag').forEach(b=>{
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+    b.addEventListener('pointerleave',()=>b.style.transform='');
+  });
 
-            function draw() {
-                ctx.clearRect(0, 0, W, H);
+  // cta glow follows cursor
+  const cta=$('#ctaBox'), glow=$('#glow');
+  cta.addEventListener('pointermove',e=>{const r=cta.getBoundingClientRect();glow.style.left=(e.clientX-r.left)+'px';glow.style.top=(e.clientY-r.top)+'px'});
+  cta.addEventListener('pointerleave',()=>{glow.style.left='50%';glow.style.top='50%'});
 
-                ctx.strokeStyle = LINE_COLOR;
-                ctx.lineWidth = LINE_WIDTH * (window.devicePixelRatio || 1);
-                ctx.lineCap = 'round';
+  // work videos: thumbnail first, YouTube player on tap
+  $$('.clip[data-yt]').forEach(c=>{
+    const id=c.dataset.yt;
+    c.style.backgroundImage=`url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`;
+    c.addEventListener('click',()=>{
+      if(c.classList.contains('playing'))return;
+      c.classList.add('playing');
+      c.insertAdjacentHTML('beforeend',`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${c.querySelector('strong').textContent}"></iframe>`);
+    });
+  });
 
-                // Room extents on screen
-                const halfW = W * 0.5;
-                const halfH = H * 0.5;
+  // own videos: cover image first, play on tap
+  $$('.clip[data-src]').forEach(c=>{
+    const src=c.dataset.src;
+    c.style.backgroundImage=`url(${src}.jpg)`;
+    c.addEventListener('click',()=>{
+      if(c.classList.contains('playing'))return;
+      $$('.clip.playing video').forEach(v=>v.pause());
+      c.classList.add('playing');
+      c.insertAdjacentHTML('beforeend',`<video src="${src}.mp4" controls autoplay playsinline></video>`);
+    });
+  });
 
-                // The "back wall" corners (how far from centre VP to the wall edges)
-                // We use a fraction of screen size to keep it contained.
-                const backScale = 0.22; // back-wall half-extent relative to screen
-                const BW = halfW * backScale;
-                const BH = halfH * backScale;
+  // work reels: duplicate for a seamless loop, play only when on screen, sound toggle
+  const rt=$('#reelTrack');
+  rt.insertAdjacentHTML('beforeend',rt.innerHTML);
+  const reels=$$('.reel video');
+  const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+    if(e.isIntersecting){if(!v.getAttribute('src'))v.src=v.dataset.src;v.play().catch(()=>{})}else{v.pause()}}),{rootMargin:'0px 200px'});
+  reels.forEach(v=>vio.observe(v));
+  $$('.reel .snd').forEach(b=>b.addEventListener('click',()=>{
+    const v=b.parentElement.querySelector('video'), turnOn=v.muted;
+    reels.forEach(x=>{x.muted=true});
+    $$('.reel .snd').forEach(x=>{x.classList.remove('on');x.textContent='sound'});
+    $('.reels').classList.toggle('hold',turnOn);
+    if(turnOn){v.muted=false;v.currentTime=0;v.play().catch(()=>{});b.classList.add('on');b.textContent='mute'}
+  }));
 
-                // Back wall rectangle (centered on VP)
-                const BL = CX - BW, BR = CX + BW;
-                const BT = CY - BH, BB = CY + BH;
-
-                // Corner rays — each wall edge projects a ray from screen corner
-                // to the vanishing-point corner of the back wall.
-                // Top-left  screen → back-wall top-left
-                // Top-right screen → back-wall top-right … etc.
-                const corners = [
-                    { sx: 0, sy: 0, bx: BL, by: BT },   // top-left
-                    { sx: W, sy: 0, bx: BR, by: BT },   // top-right
-                    { sx: W, sy: H, bx: BR, by: BB },   // bottom-right
-                    { sx: 0, sy: H, bx: BL, by: BB },   // bottom-left
-                ];
-
-                // Helper: draw a line
-                function line(x1, y1, x2, y2, alpha) {
-                    ctx.globalAlpha = alpha !== undefined ? alpha : 1.0;
-                    ctx.beginPath();
-                    ctx.moveTo(x1, y1);
-                    ctx.lineTo(x2, y2);
-                    ctx.stroke();
-                    ctx.globalAlpha = 1.0;
-                }
-
-                // ── 1. Draw the four corner rays (room edges) ──────────────────
-                corners.forEach(c => {
-                    line(c.sx, c.sy, c.bx, c.by, 0.45);
-                });
-
-                // ── 2. Back wall rectangle ──────────────────────────────────────
-                ctx.globalAlpha = 0.35;
-                ctx.strokeRect(BL, BT, BW * 2, BH * 2);
-                ctx.globalAlpha = 1.0;
-
-                // ── 3. Depth rings (horizontal + vertical lines per plane) ───────
-                // We space N lines evenly in perspective: t goes from near→far
-                // using a harmonic sequence so lines converge at VP naturally.
-                for (let i = 1; i <= GRID_LINES; i++) {
-                    // t in [0,1]: 1 = closest slice, 0 = vanishing point
-                    const t = i / (GRID_LINES + 1);
-                    // Perspective: the ring is at fraction t of the room depth.
-                    // At t=1 we'd be at the viewer; at t→0 we're at the back wall.
-                    // Lerp between back-wall rect and screen edges.
-                    const s = t;   // linear depth => uniform 3D spacing
-                    const alpha = 0.15 + 0.18 * (1 - t); // fades toward VP
-
-                    const rl = BL + (0 - BL) * s;
-                    const rr = BR + (W - BR) * s;
-                    const rt = BT + (0 - BT) * s;
-                    const rb = BB + (H - BB) * s;
-
-                    // Horizontal ring line (on the "floor" level = rb, ceiling = rt)
-                    // Left wall horizontal
-                    line(0, rb, rl, rb, alpha); // floor-left
-                    line(0, rt, rl, rt, alpha); // ceiling-left
-                    // Right wall horizontal
-                    line(rr, rb, W, rb, alpha); // floor-right
-                    line(rr, rt, W, rt, alpha); // ceiling-right
-                    // Vertical ring line
-                    // Left wall vertical
-                    line(rl, 0, rl, rt, alpha); // top-left-wall
-                    line(rl, rb, rl, H, alpha); // bottom-left-wall
-                    // Right wall vertical
-                    line(rr, 0, rr, rt, alpha); // top-right-wall
-                    line(rr, rb, rr, H, alpha); // bottom-right-wall
-
-                    // Back-wall cross-hatch at this depth (ceiling/floor/side cross lines)
-                    // These converge to the VP giving the back-wall grid
-                    const bwl = BL + (0 - BL) * (1 - s);
-                    const bwr = BR + (W - BR) * (1 - s);
-                    const bwt = BT + (0 - BT) * (1 - s);
-                    const bwb = BB + (H - BB) * (1 - s);
-                    // Horizontal back-wall lines
-                    const byy = BT + (BH * 2) * ((i) / (GRID_LINES + 1));
-                    line(BL, byy, BR, byy, alpha * 0.9);
-                    // Vertical back-wall lines
-                    const bxx = BL + (BW * 2) * ((i) / (GRID_LINES + 1));
-                    line(bxx, BT, bxx, BB, alpha * 0.9);
-                }
-
-                // ── 4. Radial spokes on floor, ceiling, left & right walls ──────
-                // Floor spokes: from screen bottom-edge, fanning to back-wall bottom
-                const spokeCount = GRID_LINES;
-                for (let i = 1; i < spokeCount; i++) {
-                    const frac = i / spokeCount;
-                    const alpha = 0.18;
-
-                    // Floor: bottom screen edge → bottom back-wall edge
-                    const fx1 = frac * W;
-                    const fy1 = H;
-                    const fx2 = BL + frac * (BW * 2);
-                    const fy2 = BB;
-                    line(fx1, fy1, fx2, fy2, alpha);
-
-                    // Ceiling: top screen edge → top back-wall edge
-                    const cx1 = frac * W;
-                    const cy1 = 0;
-                    const cx2 = BL + frac * (BW * 2);
-                    const cy2 = BT;
-                    line(cx1, cy1, cx2, cy2, alpha);
-
-                    // Left wall: left screen edge → left back-wall edge
-                    const lx1 = 0;
-                    const ly1 = frac * H;
-                    const lx2 = BL;
-                    const ly2 = BT + frac * (BH * 2);
-                    line(lx1, ly1, lx2, ly2, alpha);
-
-                    // Right wall: right screen edge → right back-wall edge
-                    const rx1 = W;
-                    const ry1 = frac * H;
-                    const rx2 = BR;
-                    const ry2 = BT + frac * (BH * 2);
-                    line(rx1, ry1, rx2, ry2, alpha);
-                }
-            }
-
-            // Resize observer for full responsiveness
-            const ro = new ResizeObserver(resize);
-            ro.observe(canvas);
-            resize();
-
-            // Redraw on window resize as a fallback
-            window.addEventListener('resize', resize, { passive: true });
-        })();
-    </script>
+  // faq
+  $$('.item button').forEach(b=>b.addEventListener('click',()=>{
+    const it=b.parentElement, open=it.classList.contains('open');
+    $$('.item').forEach(i=>i.classList.remove('open'));
+    if(!open)it.classList.add('open');
+  }));
+})();
+</script>
 </body>
-
 </html>
